@@ -75,6 +75,12 @@
   .order-copy { padding-inline: 12px; }
 }
 
+@media (max-width: 760px) {
+  .order-copy { text-align: center; }
+
+  .order-copy p { margin-inline: auto; }
+}
+
 .order-studio::before {
   inset: 10px 67% auto 0;
   height: 525px;

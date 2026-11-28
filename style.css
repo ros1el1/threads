@@ -303,6 +303,17 @@ nav a[aria-current="page"], nav a:hover {
   object-fit: contain;
 }
 
+.hero-machine {
+  z-index: 3;
+  grid-area: 1 / 5 / 2 / 8;
+  align-self: end;
+  justify-self: center;
+  width: clamp(132px, 16vw, 223px);
+  height: auto;
+  margin-bottom: 6px;
+  pointer-events: none;
+}
+
 .stitchbook {
   position: relative;
   isolation: isolate;
@@ -327,6 +338,28 @@ nav a[aria-current="page"], nav a:hover {
 
 .stitchbook h2 {
   margin: 0 0 16px 3%;
+}
+
+.stitchbook-inner { position: relative; }
+
+.gallery-pincushion, .gallery-dress {
+  height: auto;
+  pointer-events: none;
+}
+
+.gallery-pincushion {
+  position: absolute;
+  top: -25px;
+  right: 8%;
+  width: clamp(101px, 15vw, 186px);
+}
+
+.gallery-dress {
+  position: absolute;
+  bottom: -38px;
+  left: 9%;
+  width: clamp(105px, 12vw, 155px);
+  transform: rotate(-8deg);
 }
 
 .project-grid {
@@ -481,6 +514,7 @@ span[aria-hidden="true"] {
 .about-copy {
   position: relative;
   z-index: 1;
+  grid-area: 1 / 1;
   padding: clamp(21px, 3vw, 40px);
   background: var(--paper-texture), #f9f5e9;
 }
@@ -492,6 +526,7 @@ span[aria-hidden="true"] {
 }
 
 .about-photo {
+  grid-area: 1 / 2;
   padding: 9px;
   width: 115%;
   margin: 26px 0 0 -15%;
@@ -506,6 +541,17 @@ span[aria-hidden="true"] {
   aspect-ratio: 1.27;
   object-fit: cover;
   object-position: center 53%;
+}
+
+.about-illustration {
+  z-index: 2;
+  grid-area: 1 / 1 / 2 / 3;
+  align-self: end;
+  justify-self: start;
+  width: clamp(120px, 13.5vw, 188px);
+  height: auto;
+  margin: 0 0 10px clamp(31.5%, calc(610px - 20vw), 44%);
+  pointer-events: none;
 }
 
 .founder-note {
@@ -529,7 +575,7 @@ span[aria-hidden="true"] {
   font-weight: 650;
 }
 
-.about-treasure-link { padding-block: 9px 22px; }
+.about-treasure-link { padding-block: 25px 35px; }
 
 .about-treasure-link::before {
   background-image: url("assets/sunlight-wash.webp");
@@ -636,12 +682,25 @@ span[aria-hidden="true"] {
   .container { width: calc(100% - 64px); }
 
   .hero-grid, .about-grid { min-height: 480px; }
+
+  .hero-machine {
+    grid-column: 6 / 8;
+    justify-self: end;
+    width: clamp(112px, 16vw, 170px);
+    margin-bottom: -8px;
+  }
 }
 
 @media (max-width: 760px) {
   .container { width: calc(100% - 48px); }
 
-  .header-inner { min-height: 64px; }
+  .header-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: .1rem;
+    min-height: 64px;
+    padding-block: .62rem .28rem;
+  }
 
   .brand {
     gap: .45rem;
@@ -672,15 +731,25 @@ span[aria-hidden="true"] {
     padding: 24px 20px 20px;
   }
 
+  .hero-copy, .about-copy, .founder-note, .treasure-copy, .treasure-stat {
+    text-align: center;
+  }
+
   .hero h1 { font-size: clamp(3.5rem, 10.5vw, 5.35rem); }
+
+  .hero h1 em { margin-inline: auto; }
 
   .hero-intro {
     max-width: 29ch;
     margin-top: 12px;
+    margin-inline: auto;
     font-size: 1.1rem;
   }
 
-  .hero-actions { margin-top: 14px; }
+  .hero-actions {
+    justify-content: center;
+    margin-top: 14px;
+  }
 
   .hero-art {
     grid-area: 2 / 1;
@@ -695,15 +764,41 @@ span[aria-hidden="true"] {
     bottom: 9%;
   }
 
+  .hero-machine {
+    z-index: 1;
+    grid-area: 2 / 1;
+    justify-self: center;
+    width: clamp(105px, 29vw, 165px);
+    margin-bottom: 10px;
+    transform: translateX(clamp(-175px, -28vw, -76px));
+  }
+
   .about-grid {
     gap: 16px;
     padding-bottom: 54px;
   }
 
+  .about-mission { margin-inline: auto; }
+
   .about-photo {
+    grid-area: 2 / 1;
     width: min(89%, 482px);
     margin: 0 auto;
   }
+
+  .about-illustration {
+    grid-area: 3 / 1;
+    justify-self: center;
+    width: clamp(117px, 35vw, 158px);
+    margin: -53px 0 0;
+  }
+
+  .about-treasure-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .about-treasure-row .button { text-align: center; }
 
   .treasure-story { padding-block: 32px 46px; }
 
@@ -713,27 +808,55 @@ span[aria-hidden="true"] {
     padding-inline: 4px;
   }
 
-  .treasure-stat { margin: 84px 9px 0 4px; }
+  .treasure-copy p { margin-inline: auto; }
 
-  .stitchbook { padding-block: 19px 53px; }
+  .treasure-stat {
+    width: min(calc(100% - 18px), 425px);
+    margin: 84px auto 0;
+  }
 
-  .stitchbook h2 { margin-bottom: 17px; }
+  .treasure-art {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+  }
+
+  .stitchbook { padding-block: 51px 51px; }
+
+  .stitchbook h2 {
+    margin: 0 0 17px;
+    text-align: center;
+  }
+
+  .gallery-pincushion {
+    top: -53px;
+    right: 0;
+    width: clamp(68px, 16vw, 104px);
+  }
+
+  .gallery-dress {
+    position: static;
+    width: clamp(96px, 19vw, 122px);
+    margin: 3px auto 0 6%;
+  }
 
   .project-grid { padding-inline: 5px; }
 
-  .project-caption { font-size: 1.25rem; }
+  .project-caption, .project + .project .project-caption {
+    margin-inline: auto;
+    text-align: center;
+    font-size: 1.25rem;
+  }
 
   .page-hero { padding-block: 42px; }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
 }
 
 @media (max-width: 600px) {
-  .header-inner {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: .1rem;
-    padding-block: .62rem .28rem;
-  }
-
   nav {
     flex-wrap: wrap;
     justify-content: center;
@@ -761,13 +884,12 @@ span[aria-hidden="true"] {
   .project {
     grid-area: 1 / 1;
     width: 94%;
-    justify-self: start;
+    justify-self: center;
   }
 
   .project + .project {
     grid-area: 2 / 1;
     margin-top: 0;
-    justify-self: end;
   }
 
   .project img {
