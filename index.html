@@ -13,7 +13,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html"><img src="LOGO.png" width="40" height="40" alt="">Threaded by Rosie</a>
-      <nav aria-label="Main navigation">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>Menu</button>
+      <nav id="primary-navigation" aria-label="Main navigation">
         <a href="index.html" aria-current="page">Home</a>
         <a href="about.html">About</a>
         <a href="trash-to-treasure.html">Trash to Treasure</a>
@@ -31,7 +32,7 @@
           <p class="hero-intro">Fully customizable embroidery made to order. Ready to inspire? Click below!</p>
           <div class="hero-actions">
             <a class="button" href="order.html">Start an order <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#the-stitchbook">See past work <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#the-stitchbook">See the gallery <span aria-hidden="true">↓</span></a>
           </div>
         </div>
 
@@ -44,17 +45,45 @@
 
     <section class="stitchbook" id="the-stitchbook" aria-labelledby="stitchbook-title">
       <div class="container stitchbook-inner">
-        <h2 id="stitchbook-title">Past work</h2>
+        <h2 id="stitchbook-title">Gallery</h2>
         <img class="gallery-pincushion" src="assets/pincushion-lantern.webp" width="500" height="616" alt="" loading="lazy">
         <div class="project-grid">
-          <a class="project" href="assets/embroidered-sweatshirts.webp" data-project>
-            <img src="assets/embroidered-sweatshirts.webp" width="898" height="1280" loading="lazy" alt="Monogrammed sweatshirts stacked in cream, olive, and forest green">
-            <span class="project-caption"><span class="project-name">Custom sweatshirts</span> <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="project" href="assets/rosie-towel.webp" data-project>
-            <img src="assets/rosie-towel.webp" width="1086" height="1448" loading="lazy" alt="A striped towel embroidered with the name Rosie alongside a cream cap">
-            <span class="project-caption"><span class="project-name">Personalized accessories</span> <span aria-hidden="true">↗</span></span>
-          </a>
+          <div class="project-pair">
+            <a class="project" href="assets/new-york-city-tee.webp" style="--photo-position: 40%" data-project>
+              <img src="assets/new-york-city-tee.webp" width="442" height="562" loading="lazy" alt="A white tee embroidered with a yellow taxi and the words New York City">
+              <span class="project-caption"><span class="project-name">New York City tee</span> <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="project" href="assets/rosie-towel.webp" style="--photo-position: 43%" data-project>
+              <img src="assets/rosie-towel.webp" width="1086" height="1448" loading="lazy" alt="A striped towel embroidered with the name Rosie alongside a cream cap">
+              <span class="project-caption"><span class="project-name">Personalized accessories</span> <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+          <div class="project-pair">
+            <a class="project" href="assets/smiski-tank.webp" style="--photo-position: 66%" data-project>
+              <img src="assets/smiski-tank.webp" width="495" height="617" loading="lazy" alt="Three small green Smiski figures embroidered on a white ribbed tank">
+              <span class="project-caption"><span class="project-name">Smiski tank</span> <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="project" href="assets/koi-hoodie.webp" style="--photo-position: 77%" data-project>
+              <img src="assets/koi-hoodie.webp" width="771" height="871" loading="lazy" alt="Two blue koi embroidered on the back of a navy hoodie">
+              <span class="project-caption"><span class="project-name">Koi hoodie</span> <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+          <div class="project-pair">
+            <a class="project" href="assets/floral-monogram-towel.webp" style="--photo-position: 52%" data-project>
+              <img src="assets/floral-monogram-towel.webp" width="777" height="832" loading="lazy" alt="A white towel embroidered with a green monogram and purple flowers">
+              <span class="project-caption"><span class="project-name">Floral monogram towel</span> <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="project" href="assets/custom-boxy-tee.webp" style="--photo-position: 75%" data-project>
+              <img src="assets/custom-boxy-tee.webp" width="510" height="745" loading="lazy" alt="A folded cream boxy tee with an embroidered curled-up animal">
+              <span class="project-caption"><span class="project-name">Custom boxy tee</span> <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+          <div class="project-pair">
+            <a class="project" href="assets/embroidered-sweatshirts.webp" data-project>
+              <img src="assets/embroidered-sweatshirts.webp" width="898" height="1280" loading="lazy" alt="Monogrammed sweatshirts stacked in cream, olive, and forest green">
+              <span class="project-caption"><span class="project-name">Custom sweatshirts</span> <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
         </div>
         <img class="gallery-dress" src="assets/leaf-dress.webp" width="620" height="720" alt="" loading="lazy">
         <dialog class="project-dialog" aria-labelledby="project-title">
@@ -74,7 +103,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand" href="index.html"><img src="LOGO.png" width="40" height="40" alt="">Threaded by Rosie</a>
-      <a href="https://www.instagram.com/threadedbyrosie/">Instagram <span aria-hidden="true">↗</span></a>
+      <a class="instagram-link" href="https://www.instagram.com/threadedbyrosie/" aria-label="Threaded by Rosie on Instagram"><img src="assets/instagram.svg" width="24" height="24" alt=""></a>
       <small>© 2026 Threaded by Rosie</small>
     </div>
   </footer>

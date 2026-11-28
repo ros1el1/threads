@@ -6,13 +6,15 @@
   <title>Contact | Threaded by Rosie</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="contact.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html"><img src="LOGO.png" width="40" height="40" alt="">Threaded by Rosie</a>
-      <nav aria-label="Main navigation">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>Menu</button>
+      <nav id="primary-navigation" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="trash-to-treasure.html">Trash to Treasure</a>
@@ -30,7 +32,7 @@
     </section>
     <section class="contact-panel container" aria-label="Contact Rosie">
       <p>For questions about custom embroidery, send me a message on Instagram.</p>
-      <a class="button" href="https://www.instagram.com/threadedbyrosie/">@threadedbyrosie <span aria-hidden="true">↗</span></a>
+      <a class="instagram-link" href="https://www.instagram.com/threadedbyrosie/" aria-label="Threaded by Rosie on Instagram"><img src="assets/instagram.svg" width="24" height="24" alt=""></a>
       <div class="posts" aria-label="Instagram posts">
         <div class="post">
           <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/C8FvHSNOnPR/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
@@ -55,7 +57,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand" href="index.html"><img src="LOGO.png" width="40" height="40" alt="">Threaded by Rosie</a>
-      <a href="https://www.instagram.com/threadedbyrosie/">Instagram <span aria-hidden="true">↗</span></a>
+      <a class="instagram-link" href="https://www.instagram.com/threadedbyrosie/" aria-label="Threaded by Rosie on Instagram"><img src="assets/instagram.svg" width="24" height="24" alt=""></a>
       <small>© 2026 Threaded by Rosie</small>
     </div>
   </footer>
