@@ -1,3 +1,26 @@
+const menuButton = document.querySelector(".nav-toggle");
+if (menuButton) {
+  const header = menuButton.parentElement;
+  const menuIsOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+  const closeMenu = () => menuButton.setAttribute("aria-expanded", "false");
+
+  header.classList.add("menu-ready");
+  menuButton.hidden = false;
+  menuButton.addEventListener("click", () => {
+    menuButton.setAttribute("aria-expanded", String(!menuIsOpen()));
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (menuIsOpen() && !header.contains(event.target)) closeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuIsOpen() && header.contains(document.activeElement)) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+}
+
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const layers = document.querySelectorAll("[data-parallax]");
 let frame = 0;
@@ -26,8 +49,10 @@ function syncParallax() {
   }
 }
 
-reduceMotion.addEventListener("change", syncParallax);
-syncParallax();
+if (layers.length) {
+  reduceMotion.addEventListener("change", syncParallax);
+  syncParallax();
+}
 
 const dialog = document.querySelector(".project-dialog");
 if (dialog && typeof dialog.showModal === "function") {
