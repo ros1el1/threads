@@ -31,20 +31,36 @@ syncParallax();
 
 const dialog = document.querySelector(".project-dialog");
 if (dialog && typeof dialog.showModal === "function") {
+  const projects = [...document.querySelectorAll("[data-project]")];
   const dialogImage = dialog.querySelector("img");
   const dialogTitle = dialog.querySelector("#project-title");
+  let currentProject = 0;
 
-  for (const project of document.querySelectorAll("[data-project]")) {
+  function showProject(index) {
+    currentProject = (index + projects.length) % projects.length;
+    const project = projects[currentProject];
+    dialogImage.src = project.href;
+    dialogImage.alt = project.querySelector("img").alt;
+    dialogTitle.textContent = project.querySelector(".project-name").textContent;
+  }
+
+  for (const [index, project] of projects.entries()) {
     project.addEventListener("click", (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
       event.preventDefault();
-      dialogImage.src = project.href;
-      dialogImage.alt = project.querySelector("img").alt;
-      dialogTitle.textContent = project.querySelector(".project-name").textContent;
+      showProject(index);
       dialog.showModal();
     });
   }
+
+  dialog.querySelector(".next-project").addEventListener("click", () => showProject(currentProject + 1));
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      showProject(currentProject + (event.key === "ArrowLeft" ? -1 : 1));
+    }
+  });
 
   dialog.addEventListener("click", (event) => {
     if (event.target !== dialog) return;
