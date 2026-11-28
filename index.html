@@ -1,51 +1,79 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rosie Li</title>
-  <link href="style.css" rel="stylesheet" type="text/css" />
-  <script src="https://code.jquery.com/jquery-3.4.1.min.js">
-
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Custom embroidery on tees, sweatshirts, and more, made personal by Threaded by Rosie.">
+  <title>Threaded by Rosie | Custom Embroidery</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
 </head>
-
 <body>
-
-  <div class="nav-bar">
-    <div class="brand-section">
-      <img src="LOGO.png" alt="Logo" class="brand-logo">
-      <h1 class="brand-name">Threaded By Rosie</h1>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="LOGO.png" width="40" height="40" alt="">Threaded by Rosie</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="trash-to-treasure.html">Trash to Treasure</a>
+        <a href="order.html">Order</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </div>
-    <div class="nav-links">
-      <a href="index.html" class="pages">Home</a>
-      <a href="order.html" class="pages"> Order </a>
-      <a href="contact.html" class="pages"> Contact </a>
-    </div>
-  </div>
+  </header>
 
+  <main id="main-content">
+    <section class="hero painted-section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Threaded <em>by Rosie</em></h1>
+          <p class="hero-intro">Fully customizable embroidery made to order. Ready to inspire? Click below!</p>
+          <div class="hero-actions">
+            <a class="button" href="order.html">Start an order <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#the-stitchbook">See past work <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
 
-  <!-- intro section -->
-  <h1 class="title">Threaded by Rosie</h1>
-  <section class="graphic">
-    <img class="homepic" src="embroidery.jpeg">
-    <section class="Text">
-      <p class=homeIntroBig>ABOUT</p>
-      <p class=homeIntroSmall>At Threaded by Rosie, we believe your clothes should be just as unique as you are. Whether it’s a tee, sweatshirt, or something in between, our fully customizable embroidery is carefully crafted and curated to your vision. Ready to order? Click below!</p>
-
-
-      <div class="buttons">
-        <a href="order.html" class="button"> ORDER HERE </a>
+        <div class="hero-art" aria-hidden="true">
+          <img src="assets/rose-hoop.webp" width="1122" height="1023" alt="" data-parallax="0.035" fetchpriority="high">
+        </div>
       </div>
     </section>
-  </section>
 
+    <section class="stitchbook" id="the-stitchbook" aria-labelledby="stitchbook-title">
+      <div class="container">
+        <h2 id="stitchbook-title">Past work</h2>
+        <div class="project-grid">
+          <a class="project" href="assets/embroidered-sweatshirts.webp" data-project>
+            <img src="assets/embroidered-sweatshirts.webp" width="898" height="1280" loading="lazy" alt="Monogrammed sweatshirts stacked in cream, olive, and forest green">
+            <span class="project-caption"><span class="project-name">Custom sweatshirts</span> <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="project" href="assets/rosie-towel.webp" data-project>
+            <img src="assets/rosie-towel.webp" width="1086" height="1448" loading="lazy" alt="A striped towel embroidered with the name Rosie alongside a cream cap">
+            <span class="project-caption"><span class="project-name">Personalized accessories</span> <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+        <dialog class="project-dialog" aria-labelledby="project-title">
+          <div class="dialog-inner">
+            <form method="dialog"><button class="close-dialog" type="submit" aria-label="Close photo">×</button></form>
+            <img alt="">
+            <div class="dialog-caption">
+              <p id="project-title" aria-live="polite"></p>
+              <button class="next-project" type="button">Next photo <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </section>
+  </main>
 
-  <div class="footer-section">
-    <p class="footer-title">THREADED BY ROSIE</p>
-    <a href="https://www.instagram.com/threadedbyrosie/" class="info">Instagram</a>
-    <p class="info"> Copyright © 2026 Threaded by Rosie. All rights reserved.</p>
-  </div>
-
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html"><img src="LOGO.png" width="40" height="40" alt="">Threaded by Rosie</a>
+      <a href="https://www.instagram.com/threadedbyrosie/">Instagram <span aria-hidden="true">↗</span></a>
+      <small>© 2026 Threaded by Rosie</small>
+    </div>
+  </footer>
+</body>
 </html>

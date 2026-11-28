@@ -1,44 +1,46 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rosie Li</title>
-  <link href="order.css" rel="stylesheet" type="text/css" />
-  <script src="https://code.jquery.com/jquery-3.4.1.min.js">
-
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order | Threaded by Rosie</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="order.css">
 </head>
-
 <body>
-
-  <div class="nav-bar">
-    <div class="brand-section">
-      <img src="LOGO.png" alt="Logo" class="brand-logo">
-      <h1 class="brand-name">Threaded By Rosie</h1>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="LOGO.png" width="40" height="40" alt="">Threaded by Rosie</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="trash-to-treasure.html">Trash to Treasure</a>
+        <a href="order.html" aria-current="page">Order</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </div>
-    <div class="nav-links">
-      <a href="index.html" class="pages">Home</a>
-      <a href="order.html" class="pages"> Order </a>
-      <a href="contact.html" class="pages"> Contact </a>
+  </header>
+
+  <main id="main-content">
+    <section class="order-studio container painted-section" aria-labelledby="order-title">
+      <div class="order-copy">
+        <h1 id="order-title">Custom <em>embroidery</em></h1>
+        <p>Tell me what you’d like embroidered and share the design you have in mind.</p>
+        <img class="order-sample" src="assets/embroidered-sweatshirts.webp" width="898" height="1280" alt="Custom embroidered sweatshirts in cream and green">
+      </div>
+      <div class="order-form">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScHRaO61iKm73JOVskTb8fwBdQGEjd88TcRVfXT6FbCKjNMGA/viewform?embedded=true" title="Threaded by Rosie order form" width="640" height="1704"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html"><img src="LOGO.png" width="40" height="40" alt="">Threaded by Rosie</a>
+      <a href="https://www.instagram.com/threadedbyrosie/">Instagram <span aria-hidden="true">↗</span></a>
+      <small>© 2026 Threaded by Rosie</small>
     </div>
-  </div>
-  <h1 class="title">Order</h1>
- 
-  <section class="order-form">
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScHRaO61iKm73JOVskTb8fwBdQGEjd88TcRVfXT6FbCKjNMGA/viewform?embedded=true" width="640" height="1704" frameborder="0" marginheight="0" marginwidth="0">Loading…       </iframe>
-  </section>
-
-  <!-- intro section -->
-
-
-
-
-  <div class="footer-section">
-    <p class="footer-title">THREADED BY ROSIE</p>
-    <a href="https://www.instagram.com/threadedbyrosie/" class="info">Instagram</a>
-    <p class="info"> Copyright © 2025 Threaded by Rosie. All rights reserved.</p>
-  </div>
-
+  </footer>
+</body>
 </html>
