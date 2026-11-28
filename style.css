@@ -88,15 +88,16 @@ a {
 
 .site-header {
   position: relative;
-  padding-bottom: 28px;
+  padding-bottom: 37px;
 }
 
 .site-header::after {
   position: absolute;
   inset: auto 0 0;
-  height: 28px;
+  height: 37px;
   background:
-    url("assets/lace-trim.webp") center top / 56px 29px repeat-x,
+    url("assets/lace-trim.webp") center top / 52px 27px repeat-x,
+    url("assets/lace-trim-green.webp") calc(50% + 26px) bottom / 52px 27px repeat-x,
     linear-gradient(#d5e1c6 55%, #d5e1c600);
   content: "";
   pointer-events: none;
@@ -180,8 +181,10 @@ nav a[aria-current="page"], nav a:hover {
   bottom: 6px;
   left: 0;
   z-index: 3;
-  height: 44px;
-  background: url("assets/lace-trim.webp") center top / 84px 44px repeat-x;
+  height: 59px;
+  background:
+    url("assets/lace-trim.webp") center top / 84px 44px repeat-x,
+    url("assets/lace-trim-green.webp") calc(50% + 42px) bottom / 84px 44px repeat-x;
   content: "";
   pointer-events: none;
 }
@@ -289,6 +292,36 @@ nav a[aria-current="page"], nav a:hover {
 }
 
 .text-link:hover { color: var(--spruce); }
+
+.arrow-ne {
+  position: relative;
+  display: inline-block;
+  width: .9em;
+  height: .9em;
+  flex: none;
+}
+
+.arrow-ne::before,
+.arrow-ne::after {
+  position: absolute;
+  border-top: 1.4px solid currentColor;
+  content: "";
+}
+
+.arrow-ne::before {
+  top: 50%;
+  left: 50%;
+  width: .72em;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.arrow-ne::after {
+  top: .18em;
+  right: .18em;
+  width: .36em;
+  height: .36em;
+  border-right: 1.4px solid currentColor;
+}
 
 .hero-art {
   position: relative;
@@ -732,6 +765,18 @@ span[aria-hidden="true"] {
   }
 }
 
+@media (min-width: 761px) {
+  .hero-grid { padding-block: 34px 49px; }
+
+  .stitchbook { padding-block: 14px 50px; }
+
+  .stitchbook h2 { margin-bottom: 12px; }
+
+  .project-grid { gap: clamp(18px, 2.6vw, 37px); }
+
+  .project + .project { margin-top: clamp(70px, 8.6vw, 122px); }
+}
+
 @media (max-width: 760px) {
   .container { width: calc(100% - 48px); }
 
@@ -753,32 +798,31 @@ span[aria-hidden="true"] {
   }
 
   .nav-toggle:not([hidden]) {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    gap: .55rem;
-    padding: .3rem .7rem;
+    display: inline-grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
     border: 1px solid var(--line);
     border-radius: 3px;
     background: var(--paper-texture), var(--paper);
     color: var(--dark);
-    font: 650 1rem/1 var(--serif);
     cursor: pointer;
   }
 
-  .nav-toggle::after {
-    width: 6px;
-    height: 6px;
-    margin-top: -3px;
-    transform: rotate(45deg);
-    border-right: 1px solid currentColor;
-    border-bottom: 1px solid currentColor;
-    content: "";
+  .menu-lines {
+    position: relative;
+    width: 18px;
+    height: 13px;
+    border-block: 1.5px solid currentColor;
   }
 
-  .nav-toggle[aria-expanded="true"]::after {
-    margin-top: 3px;
-    transform: rotate(225deg);
+  .menu-lines::after {
+    position: absolute;
+    inset: 50% 0 auto;
+    transform: translateY(-50%);
+    border-top: 1.5px solid currentColor;
+    content: "";
   }
 
   .menu-ready nav {
