@@ -341,13 +341,13 @@ nav a[aria-current="page"], nav a:hover {
   left: 43%;
   transform: rotate(7deg);
   border: 5px solid var(--paper);
-  background: #98a48b url("assets/rosie-towel.webp") 84% 37% / 160% auto no-repeat;
+  background: #98a48b url("assets/stitched-details.webp") 43% 31% / 142% auto no-repeat;
   content: "";
 }
 
 .hero-art img {
   position: absolute;
-  inset: -2% auto auto -2%;
+  inset: -2% auto auto -7%;
   width: 102%;
   max-width: none;
   height: 109%;
